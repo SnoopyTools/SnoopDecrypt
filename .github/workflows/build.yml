@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Intel: GitHub's arm64 Mac pool is short of machines (Dec 2026). Output is still arm64.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
