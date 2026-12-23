@@ -1,0 +1,43 @@
+name: Build SnoopDecrypt
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test engine (desktop build)
+        run: |
+          clang -DSD_TEST -O1 -Wall src/sd_engine.c src/cli.c -lz -o /tmp/sdtest
+          python3 tests/run_tests.py /tmp/sdtest
+
+      - name: Install tools
+        run: brew install ldid dpkg
+
+      - name: Build app and packages
+        run: BUILD_NO=${{ github.run_number }} ./build.sh
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnoopDecrypt
+          path: build/*.deb
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: SnoopDecrypt build ${{ github.run_number }}
+          files: build/*.deb
+          make_latest: true
+          body: |
+            **Dopamine / palera1n rootless:** the `iphoneos-arm64` .deb
+            **Rootful jailbreaks:** the `iphoneos-arm` .deb
