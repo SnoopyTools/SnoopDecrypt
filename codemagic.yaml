@@ -1,0 +1,51 @@
+# Codemagic build for SnoopDecrypt. Compiles only: no simulator, no Apple signing.
+#
+# To publish to GitHub Releases, add GITHUB_TOKEN (a GitHub token with
+# Contents: read and write on this repo) in Codemagic under
+# Environment variables, in a group named "github", marked as secret.
+workflows:
+  snoopdecrypt:
+    name: Build SnoopDecrypt
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      groups:
+        - github
+      xcode: latest
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+      cancel_previous_builds: true
+    scripts:
+      - name: Test engine (desktop build)
+        script: |
+          set -e
+          clang -DSD_TEST -O1 -Wall src/sd_engine.c src/cli.c -lz -o /tmp/sdtest
+          python3 tests/run_tests.py /tmp/sdtest
+      - name: Install tools
+        script: brew install ldid dpkg
+      - name: Build app and packages
+        script: BUILD_NO="cm$BUILD_NUMBER" ./build.sh
+      - name: Publish to GitHub Releases
+        script: |
+          set -e
+          if [ "$CM_BRANCH" != "main" ]; then
+            echo "Not on main, skipping release"
+            exit 0
+          fi
+          if [ -z "$GITHUB_TOKEN" ]; then
+            echo "GITHUB_TOKEN is not set, skipping release (the .debs are still in Artifacts)"
+            exit 0
+          fi
+          command -v gh >/dev/null || brew install gh
+          gh release create "codemagic-$BUILD_NUMBER" build/*.deb \
+            --repo SnoopyTools/SnoopDecrypt \
+            --target "$CM_COMMIT" \
+            --title "SnoopDecrypt Codemagic build $BUILD_NUMBER" \
+            --notes "Dopamine / palera1n rootless: iphoneos-arm64 .deb. Rootful jailbreaks: iphoneos-arm .deb."
+    artifacts:
+      - build/*.deb
