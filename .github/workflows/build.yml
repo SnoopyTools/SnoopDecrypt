@@ -87,9 +87,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: SnoopDecrypt — Latest Build
-          prerelease: true
-          make_latest: false
+          name: SnoopDecrypt build ${{ github.run_number }}
+          prerelease: false
+          make_latest: true
           files: ${{ runner.temp }}/SnoopDecrypt.ipa
           body: |
             Rolling build from the latest commit on `main`.
