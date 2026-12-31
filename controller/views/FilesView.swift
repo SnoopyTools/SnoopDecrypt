@@ -1,6 +1,6 @@
 //
 //  FilesView.swift
-//  controller (iFilez)
+//  SnoopDecrypt
 //
 //  The app's main screen: a modern filesystem browser. With the sandbox
 //  escape / self-root (granted at launch) the standard file APIs reach the
@@ -329,7 +329,7 @@ private struct DirectoryView: View {
     }
 
     private var navTitle: String {
-        if isRoot { return "iFilez" }
+        if isRoot { return "SnoopDecrypt" }
         let last = (path as NSString).lastPathComponent
         if FS.isUUID(last) { return FS.resolveAppName(path) ?? last }
         return last

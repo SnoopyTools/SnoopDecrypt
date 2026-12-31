@@ -1,4 +1,4 @@
-name: Build IPA
+name: Build SnoopDecrypt
 
 on:
   push:
@@ -78,19 +78,19 @@ jobs:
           echo "ldid signing complete"
 
           cd "$RUNNER_TEMP/ipa"
-          zip -r "$RUNNER_TEMP/controller.ipa" Payload
+          zip -r "$RUNNER_TEMP/SnoopDecrypt.ipa" Payload
           echo "IPA created successfully"
-          ls -lh "$RUNNER_TEMP/controller.ipa"
+          ls -lh "$RUNNER_TEMP/SnoopDecrypt.ipa"
 
       - name: Publish IPA — Latest Build (main branch)
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Latest Build
+          name: SnoopDecrypt — Latest Build
           prerelease: true
           make_latest: false
-          files: ${{ runner.temp }}/controller.ipa
+          files: ${{ runner.temp }}/SnoopDecrypt.ipa
           body: |
             Rolling build from the latest commit on `main`.
 
@@ -102,10 +102,10 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: controller ${{ github.ref_name }}
-          files: ${{ runner.temp }}/controller.ipa
+          name: SnoopDecrypt ${{ github.ref_name }}
+          files: ${{ runner.temp }}/SnoopDecrypt.ipa
           body: |
-            ## controller ${{ github.ref_name }}
+            ## SnoopDecrypt ${{ github.ref_name }}
 
             Unsigned IPA — sideload with Sideloadly, AltStore, or TrollStore.
           draft: false

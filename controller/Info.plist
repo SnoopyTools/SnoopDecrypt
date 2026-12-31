@@ -11,9 +11,9 @@
       <key>CFBundleInfoDictionaryVersion</key>
       <string>6.0</string>
       <key>CFBundleName</key>
-      <string>iFilez</string>
+      <string>SnoopDecrypt</string>
       <key>CFBundleDisplayName</key>
-      <string>iFilez</string>
+      <string>SnoopDecrypt</string>
       <key>CFBundlePackageType</key>
       <string>$(PRODUCT_BUNDLE_TYPE)</string>
       <key>CFBundleShortVersionString</key>
@@ -23,7 +23,7 @@
       <key>LSRequiresIPhoneOS</key>
       <true/>
       <key>NSCameraUsageDescription</key>
-      <string>iFilez needs camera access for certain features.</string>
+      <string>SnoopDecrypt needs camera access for certain features.</string>
       <key>UIApplicationSceneManifest</key>
       <dict>
           <key>UIApplicationSupportsMultipleScenes</key>

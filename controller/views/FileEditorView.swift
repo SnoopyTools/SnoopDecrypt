@@ -1,6 +1,6 @@
 //
 //  FileEditorView.swift
-//  controller (iFilez)
+//  SnoopDecrypt
 //
 //  Text/plist editor and a read-only hex viewer.
 //

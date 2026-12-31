@@ -1,6 +1,6 @@
 //
 //  zipwriter.swift
-//  controller (iFilez)
+//  SnoopDecrypt
 //
 //  Minimal ZIP writer (store or raw-deflate) using the linked zlib.
 //  Pairs with zipmgr.swift (the reader). 32-bit sizes — fine for folders

@@ -1,9 +1,9 @@
-# Codemagic build for controller — mirrors .github/workflows/build.yml
-# Produces controller.ipa (ldid-signed with controller/controller.entitlements)
+# Codemagic build for SnoopDecrypt — mirrors .github/workflows/build.yml
+# Produces SnoopDecrypt.ipa (ldid-signed with controller/controller.entitlements)
 
 workflows:
   controller-ipa:
-    name: controller IPA
+    name: SnoopDecrypt IPA
     instance_type: mac_mini_m2      # free-tier machine
     max_build_duration: 30          # minutes
 
@@ -67,8 +67,8 @@ workflows:
           ldid -Scontroller/controller.entitlements "$BINARY"
 
           cd "$IPA_DIR"
-          zip -qry "$CM_BUILD_DIR/controller.ipa" Payload
-          ls -lh "$CM_BUILD_DIR/controller.ipa"
+          zip -qry "$CM_BUILD_DIR/SnoopDecrypt.ipa" Payload
+          ls -lh "$CM_BUILD_DIR/SnoopDecrypt.ipa"
 
     artifacts:
-      - controller.ipa
+      - SnoopDecrypt.ipa

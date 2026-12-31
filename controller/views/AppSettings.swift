@@ -1,6 +1,6 @@
 //
 //  AppSettings.swift
-//  controller (iFilez)
+//  SnoopDecrypt
 //
 //  App-wide settings surfaced from the Files toolbar: self-root, app-name
 //  resolution, launch exploit, and accent colour.
@@ -131,7 +131,7 @@ struct AppSettingsView: View {
 
                 Section {
                     HStack {
-                        Text("iFilez"); Spacer()
+                        Text("SnoopDecrypt"); Spacer()
                         Text("v1.0").foregroundColor(.secondary)
                     }
                     .font(.footnote)

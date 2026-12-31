@@ -1,6 +1,6 @@
 **This project was made with AI.**
 
-# controller
+# SnoopDecrypt
 
   iOS toolbox using the **DarkSword kernel exploit** (by [rooootdev](https://github.com/rooootdev/lara)).
 
@@ -15,11 +15,11 @@
 
   ### Root Manager
   Grant true root (`uid=0`) to any running process by writing directly to its `ucred`
-  structure in kernel memory. Includes one-tap self-root for controller itself.
+  structure in kernel memory. Includes one-tap self-root for SnoopDecrypt itself.
 
   ## How it works
 
-  controller uses **DarkSword** — a kernel exploit supporting iOS 17.0–26.0.x —
+  SnoopDecrypt uses **DarkSword** — a kernel exploit supporting iOS 17.0–26.0.x —
   to obtain arbitrary kernel read/write primitives. These primitives are used to:
 
   - Initialise VFS access (read/write any file on the system)

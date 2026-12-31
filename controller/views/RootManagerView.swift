@@ -173,7 +173,7 @@
               VStack(alignment: .leading, spacing: 3) {
                   Text("Self Root")
                       .font(.headline).foregroundColor(.white)
-                  Text(selfRooted ? "controller is running as root (uid=0)" : "Tap toggle to grant yourself root")
+                  Text(selfRooted ? "SnoopDecrypt is running as root (uid=0)" : "Tap toggle to grant yourself root")
                       .font(.caption).foregroundColor(.gray)
               }
               Spacer()

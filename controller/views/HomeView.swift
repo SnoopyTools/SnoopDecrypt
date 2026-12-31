@@ -39,7 +39,7 @@
                       .padding(.top, 10)
                   }
               }
-              .navigationTitle("controller")
+              .navigationTitle("SnoopDecrypt")
               .navigationBarTitleDisplayMode(.large)
               .toolbar {
                   ToolbarItem(placement: .navigationBarTrailing) {

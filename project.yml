@@ -30,13 +30,16 @@ targets:
           - "**/*.md"
           - "assets/**"
           - "lib/choma/**"
-    info:
-      path: controller/Info.plist
+      - path: controller/assets/Assets.xcassets
     entitlements:
       path: controller/controller.entitlements
     settings:
       base:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Use the file as written. An "info:" block makes XcodeGen overwrite it,
+        # which dropped the display name.
+        INFOPLIST_FILE: controller/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
     dependencies:
       - framework: controller/lib/libxpf.dylib
         embed: true
@@ -44,5 +47,3 @@ targets:
       - framework: controller/lib/libgrabkernel2.dylib
         embed: true
         codeSign: false
-    resources:
-      - path: controller/assets/Assets.xcassets
